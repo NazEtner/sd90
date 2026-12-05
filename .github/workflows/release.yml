@@ -89,7 +89,7 @@ jobs:
              "$out/sd90-editor.exe" "$out/sd90-vst-probe.exe" "$dir/"
           # .vst3 はフォルダ。中の DLL も拡張子 .vst3 (install.ps1 と同じ形)。
           cp "$out/sd90_vst.dll" "$dir/SD-90.vst3/Contents/x86_64-win/SD-90.vst3"
-          cp LICENSE README.md "$dir/"
+          cp LICENSE README.md README.ja.md "$dir/"
 
           # windows runner には zip コマンドが無いので 7-Zip で固める。
           (cd dist && 7z a -tzip "$name.zip" "$name")
@@ -117,6 +117,15 @@ jobs:
           NAME: ${{ needs.build.outputs.name }}
         run: |
           cat > notes.md <<'EOF'
+          Build for Windows x64.
+
+          * Before use, switch the SD-90 to Vendor mode and assign WinUSB with Zadig ([setup](https://github.com/NazEtner/sd90#setup)).
+          * Register the ASIO driver with `regsvr32 sd90_asio.dll`.
+          * Copy the `SD-90.vst3` folder to `C:\Program Files\Common Files\VST3` to load it from your DAW.
+          * The binaries are not code-signed, so SmartScreen may warn on first run.
+
+          ---
+
           Windows x64 向けのビルドです。
 
           * 事前に SD-90 を Vendor モードにし、Zadig で WinUSB を割り当ててください ([手順](https://github.com/NazEtner/sd90/blob/main/sd90-rs/README.md#準備))。
